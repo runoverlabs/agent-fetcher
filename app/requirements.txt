@@ -12,7 +12,7 @@ dateparser==1.5.1
 htmldate==1.11.0
 jusText==5.1.0
 lxml==6.2.1
-lxml_html_clean==0.4.7
+lxml_html_clean==0.4.8
 pycparser==3.12
 python-dateutil==4.0.0
 pytz==2026.6
