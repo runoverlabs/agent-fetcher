@@ -1,0 +1,24 @@
+# Full resolved set, every version pinned (`pip freeze` of a clean install of
+# the two direct dependencies). Direct dependencies:
+curl_cffi==0.17.1
+trafilatura==2.4.0
+# Transitive:
+babel==2.19.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+courlan==1.5.0
+dateparser==1.5.1
+htmldate==1.11.0
+jusText==5.1.0
+lxml==6.2.1
+lxml_html_clean==0.4.7
+pycparser==3.12
+python-dateutil==4.0.0
+pytz==2026.6
+regex==2026.12.10
+six==1.17.0
+tld==0.13.2
+tzdata==2026.6
+tzlocal==5.4.5
+urllib3==2.8.1

@@ -1,0 +1,52 @@
+# Example. Listens on 127.0.0.1 only. Before exposing it to anything else, set
+# FETCHER_TOKEN and put TLS in front of it (see README.md).
+
+services:
+  fetcher:
+    # Pin a release, ideally with its digest, rather than following `latest`.
+    image: ghcr.io/runoverlabs/agent-fetcher:0.1.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+    environment:
+      # Empty means no authentication.
+      FETCHER_TOKEN: ${FETCHER_TOKEN:-}
+      # Optional browser tier: a FlareSolverr-compatible endpoint, for example
+      # http://byparr:8191/v1. Empty disables it.
+      FETCHER_BROWSER_URL: ${FETCHER_BROWSER_URL:-}
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # About 140 MiB idle. Each page is extracted in a child process limited to
+    # 400 MiB of address space and 15 s (two at a time), with an OOM score that
+    # makes the kernel kill that child rather than the server. Swap is off so
+    # behaviour does not depend on the host's swap.
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
