@@ -16,7 +16,7 @@ lxml_html_clean==0.4.8
 pycparser==3.12
 python-dateutil==4.0.0
 pytz==2026.6
-regex==2026.12.10
+regex==2026.12.23
 six==1.17.0
 tld==0.13.2
 tzdata==2026.6
