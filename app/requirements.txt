@@ -10,7 +10,7 @@ charset-normalizer==3.5.3
 courlan==1.5.0
 dateparser==1.5.1
 htmldate==1.11.0
-jusText==5.1.0
+jusText==5.1.1
 lxml==6.2.1
 lxml_html_clean==0.4.8
 pycparser==3.12
